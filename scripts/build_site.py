@@ -332,6 +332,25 @@ def decorate_index(index_html: str) -> None:
     print("  wrote site/index.html (English boot, theme.css, overlay.js, help link)")
 
 
+def fix_light_color_read() -> None:
+    """getLEDEffect() reads the light colour from group 1 (Static's palette)
+    instead of the palette of the effect that is actually running.  Result:
+    the page always believes the colour is red, and its colour picker sync
+    writes that red back on every load.  Read the active effect's group."""
+    f = ASSETS / "keyboardLayoutRegister-Fr1o6-N-.js"
+    t = f.read_text(encoding="utf-8")
+    old = ("async getLEDEffect(){let e=await c.getKeyboardLight(),"
+           "t=await c.getHubKeyboardLightColor(1);")
+    new = ("async getLEDEffect(){let e=await c.getKeyboardLight(),"
+           "g=e.mode,"
+           "k=[0,275,277].includes(g)||g>22?1:g,"
+           "t=await c.getHubKeyboardLightColor(k);")
+    if t.count(old) != 1:
+        sys.exit("FATAL: getLEDEffect colour lookup anchor not found (vendor bundle changed)")
+    f.write_text(t.replace(old, new), encoding="utf-8")
+    print("  patched getLEDEffect: colour is read from the active effect's palette")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--hub", default=os.environ.get("HUB_URL", "https://hub.lingbaoes.com/"))
@@ -348,6 +367,7 @@ def main() -> None:
     localise_strings()
     polish_firmware_page()
     strip_vendor_logo()
+    fix_light_color_read()
     decorate_index(index_html)
     n = len(list(ASSETS.iterdir()))
     print(f"done: {n} files in site/assets")

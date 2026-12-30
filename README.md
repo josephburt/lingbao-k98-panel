@@ -59,7 +59,12 @@ by GitHub Actions on every push to `main` (GitHub Pages, custom domain
    dangling version label on the Firmware page: it rendered
    `Keyboard Firmware Version V` with nothing after the V when the board reports
    no version; it now reads `— (not reported)` / `— (unavailable)`.
-5. Wraps the app with `site/theme.css` (17.8/16 base scale, SF system font,
+5. Fixes the colour reset on reload: the hub's `getLEDEffect()` read the key
+   colour from the *Static* effect's palette (slot 1) instead of the palette of
+   the effect that is actually running, so the page always believed the colour
+   was red and its colour-picker sync wrote that red back on every load. It now
+   reads the active effect's palette (with a safe fallback for special modes).
+6. Wraps the app with `site/theme.css` (17.8/16 base scale, SF system font,
    quiet cards, clean rounded sliders, compact Firmware/Performance cards),
    `site/overlay.js` (macOS-permission banner + optional `?diag=1` logging to
    `/__diag`), the "? How do I use this?" link and `site/howto.html`.
@@ -138,6 +143,13 @@ log show --last 10m --predicate 'process == "Google Chrome"' | grep -i 'TCC deny
 
 - **USB‑C cable or the 2.4 GHz dongle only.** No vendor driver works over
   Bluetooth.
+- **The side light strips and the top light bar have no software control.** The
+  K98's HID protocol in the vendor hub exposes only the key backlight — the
+  side-light / light-box commands exist only in a different keyboard family's
+  protocol class, which the K98 doesn't use. Those zones follow the keyboard's
+  own FN combos (Fn + Right Shift / Ctrl, Fn + `/`, Fn + `.`) or the
+  *Side Light …* / *Front Light …* functions you can bind to a key in
+  **Remap Keys → Action Key**.
 - **Music-rhythm lighting is Windows-only** — it needs a helper plugin that
   talks to `127.0.0.1:9191`. Everything else works on macOS.
 - No QMK/VIA on this board; remapping only through the driver, stored in the
