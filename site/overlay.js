@@ -205,6 +205,7 @@
       '#lb-bars input[type=color]{width:40px;height:22px;background:#10131a;border:1px solid #2a3140;border-radius:6px;padding:1px}',
       '#lb-bars b{width:18px;text-align:right;color:#fff}',
       '#lb-bars .msg{color:#9aa5b4;font-size:11px;margin-top:6px;min-height:14px}',
+      '#lb-chip{position:fixed;right:18px;bottom:18px;z-index:2147483000;background:#161920;border:1px solid #2a3140;border-radius:999px;padding:7px 14px;color:#c4cddb;font:12px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;max-width:420px;box-shadow:0 10px 26px rgba(0,0,0,.45)}',
     ].join('');
     document.head.appendChild(css);
   }
@@ -372,18 +373,51 @@
   }
 
   // Poll until the app has a connected SDK instance, then show the panel.
+  function desc(x) {
+    if (!x) return 'null';
+    if (!x.device) return 'noDev';
+    return x.device.opened ? 'open' : 'closed';
+  }
+  function ensureChip() {
+    var c = document.getElementById('lb-chip');
+    if (c) return c;
+    injectCss();
+    c = document.createElement('div');
+    c.id = 'lb-chip';
+    c.textContent = 'Side lights — starting';
+    document.body.appendChild(c);
+    return c;
+  }
+  function chipText(t) {
+    var c = ensureChip();
+    c.textContent = t;
+  }
+  window.addEventListener('error', function (e) {
+    try { chipText('Side lights — ERROR ' + (e && e.message ? e.message : e)); } catch (x) {}
+  });
+
   async function tick() {
-    if (!window.__lbUtils) {
+    if (built) return;
+    var ns = window.__lbUtils;
+    if (!ns) {
       var url = utilsUrl();
       if (url) {
-        try { window.__lbUtils = await import(url); } catch (e) { /* retry next tick */ }
+        try { ns = window.__lbUtils = await import(url); } catch (e) { chipText('Side lights — import failed: ' + e); return; }
+      } else {
+        chipText('Side lights — no utils resource yet');
+        return;
       }
     }
     if (findSdk()) {
       build();
+      var chip = document.getElementById('lb-chip');
+      if (chip) chip.remove();
       if (panelEl && !panelEl.__read) { panelEl.__read = true; readAll(); }
       clearInterval(timer); timer = null;
+      return;
     }
+    chipText('Side lights — waiting · o=' + desc(ns.o) + ' f=' + desc(ns.f) +
+             ' · keys=' + Object.keys(ns).length + ' · hid=' + (navigator.hid ? 'y' : 'n'));
   }
 
   timer = setInterval(tick, 1200);
