@@ -64,9 +64,10 @@ by GitHub Actions on every push to `main` (GitHub Pages, custom domain
 
 The build is strict on purpose: if LINGBAO ships a new hub build and a patched
 string is missing, the build **fails** and names the string instead of serving a
-half-patched page. Assets are served `no-cache` with ETag revalidation because
-patched chunks keep the vendor's hashed filenames — hard-reload (`⌘⇧R`) once if
-a browser cached an older build.
+half-patched page. GitHub Pages caches files for about ten minutes and patched
+chunks keep the vendor's hashed filenames, so hard-reload (`⌘⇧R`) if a browser
+is showing an older build. (The nginx config bundled for self-hosting serves
+the assets `no-cache` with ETag revalidation instead.)
 
 ## Deploying
 
