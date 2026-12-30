@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import hashlib
 import re
 import sys
 import urllib.request
@@ -318,12 +319,14 @@ def decorate_index(index_html: str) -> None:
     if '<title>Lingbao K98 Keyboard</title>' not in html:
         html = re.sub(r"<title>.*?</title>", "<title>Lingbao K98 Keyboard</title>",
                       html, count=1)
+    css_v = hashlib.sha1((SITE / "theme.css").read_bytes()).hexdigest()[:8]
+    js_v = hashlib.sha1((SITE / "overlay.js").read_bytes()).hexdigest()[:8]
     html = html.replace(
         "<head>",
-        "<head>\n" + BOOT_SCRIPT + '\n<link rel="stylesheet" href="/theme.css">',
+        "<head>\n" + BOOT_SCRIPT + f'\n<link rel="stylesheet" href="/theme.css?v={css_v}">',
         1,
     )
-    html = html.replace("</body>", HELP_LINK + '\n<script src="/overlay.js"></script>\n</body>', 1)
+    html = html.replace("</body>", HELP_LINK + f'\n<script src="/overlay.js?v={js_v}"></script>\n</body>', 1)
     html = html.replace('<html lang="en">', '<html lang="en">', 1)
     (SITE / "index.html").write_text(html, encoding="utf-8")
     print("  wrote site/index.html (English boot, theme.css, overlay.js, help link)")
