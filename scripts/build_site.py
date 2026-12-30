@@ -351,6 +351,28 @@ def fix_light_color_read() -> None:
     print("  patched getLEDEffect: colour is read from the active effect's palette")
 
 
+def heal_zeroed_light_state() -> None:
+    """The panel's mount read (dt) occasionally comes back all-zero (device busy,
+    or two clients open).  Those zeros then sit in the sliders, so the next mode
+    click writes brightness 0 / speed 0 and the board goes dark.  Re-read once,
+    and if it is still zero for a running effect, restore the max values."""
+    f = ASSETS / "light-Dwn40pXO.js"
+    t = f.read_text(encoding="utf-8")
+    old = "async function dt(){let e=await T.getLEDEffect();D.value=e.lightMode,"
+    new = ("async function dt(){let e=await T.getLEDEffect();"
+           "if(!e.brightness&&!e.speed&&e.lightMode){try{e=await T.getLEDEffect()}catch(_){}"
+           "if(!e.brightness&&!e.speed&&e.lightMode){"
+           "e.brightness=T.brightnessMax||9,e.speed=T.speedMax||4;"
+           "try{await T.setLEDEffect({lightMode:e.lightMode,brightness:e.brightness,"
+           "speed:e.speed,colorful:e.colorful,reverse:e.reverse,nowColor:e.color,"
+           "isChangeColor:0})}catch(_){}}}"
+           "D.value=e.lightMode,")
+    if t.count(old) != 1:
+        sys.exit("FATAL: light page dt() anchor not found (vendor bundle changed)")
+    f.write_text(t.replace(old, new), encoding="utf-8")
+    print("  patched light dt(): retries / repairs an all-zero light read")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--hub", default=os.environ.get("HUB_URL", "https://hub.lingbaoes.com/"))
@@ -368,6 +390,7 @@ def main() -> None:
     polish_firmware_page()
     strip_vendor_logo()
     fix_light_color_read()
+    heal_zeroed_light_state()
     decorate_index(index_html)
     n = len(list(ASSETS.iterdir()))
     print(f"done: {n} files in site/assets")
