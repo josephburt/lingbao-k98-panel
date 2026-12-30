@@ -205,7 +205,7 @@
       '#lb-bars input[type=color]{width:40px;height:22px;background:#10131a;border:1px solid #2a3140;border-radius:6px;padding:1px}',
       '#lb-bars b{width:18px;text-align:right;color:#fff}',
       '#lb-bars .msg{color:#9aa5b4;font-size:11px;margin-top:6px;min-height:14px}',
-      '#lb-chip{position:fixed;right:18px;bottom:18px;z-index:2147483000;background:#161920;border:1px solid #2a3140;border-radius:999px;padding:7px 14px;color:#c4cddb;font:12px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;max-width:420px;box-shadow:0 10px 26px rgba(0,0,0,.45)}',
+      '#lb-chip{position:fixed;right:18px;bottom:18px;z-index:2147483000;background:#161920;border:1px solid #2a3140;border-radius:999px;padding:7px 14px;color:#c4cddb;font:12px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;max-width:420px;box-shadow:0 10px 26px rgba(0,0,0,.45);cursor:pointer;user-select:none}',
     ].join('');
     document.head.appendChild(css);
   }
@@ -258,7 +258,7 @@
     injectCss();
     var el = document.createElement('div');
     el.id = 'lb-bars';
-    var html = '<div class="t"><span>Side &amp; top lights</span><button data-act="reread" title="Read again from the keyboard">Refresh</button></div>';
+    var html = '<div class="t"><span>Side &amp; top lights</span><button data-act="reread" title="Read again from the keyboard">Refresh</button><button data-act="collapse" title="Hide this panel">–</button></div>';
     GROUPS.forEach(function (g) {
       html += '<div class="g" data-k="' + g.k + '">' +
         '<div class="h"><strong>' + g.label + '</strong>' +
@@ -357,6 +357,12 @@
     var b = ev.target.closest ? ev.target.closest('button') : null;
     if (!b) return;
     if (b.getAttribute('data-act') === 'reread') { readAll(); return; }
+    if (b.getAttribute('data-act') === 'collapse') {
+      panelEl.style.display = 'none';
+      var chip = document.getElementById('lb-chip');
+      if (chip) { chip.style.display = ''; chip.textContent = 'Side & top lights ▾'; }
+      return;
+    }
     var box = b.closest('.g');
     if (!box) return;
     var k = box.getAttribute('data-k'), st = state[k];
@@ -385,6 +391,9 @@
     c = document.createElement('div');
     c.id = 'lb-chip';
     c.textContent = 'Side lights — starting';
+    c.addEventListener('click', function () {
+      if (built && panelEl) { panelEl.style.display = ''; c.style.display = 'none'; readAll(); }
+    });
     document.body.appendChild(c);
     return c;
   }
@@ -411,7 +420,7 @@
     if (findSdk()) {
       build();
       var chip = document.getElementById('lb-chip');
-      if (chip) chip.remove();
+      if (chip) chip.style.display = 'none';
       if (panelEl && !panelEl.__read) { panelEl.__read = true; readAll(); }
       clearInterval(timer); timer = null;
       return;
