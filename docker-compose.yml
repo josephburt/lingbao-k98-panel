@@ -1,0 +1,8 @@
+services:
+  lingbao-hub:
+    build: .
+    image: lingbao-k98-panel:local
+    container_name: lingbao-hub
+    ports:
+      - "8788:80"
+    restart: unless-stopped

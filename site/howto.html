@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use your Lingbao K98 panel</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0f1115; color: #e9ecf1;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    padding: 26px 18px 70px;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  .back {
+    display: inline-block; margin-bottom: 22px; padding: 10px 18px; border-radius: 999px;
+    background: #1b1f27; border: 1px solid #2a3140; color: #ffb997;
+    font-weight: 600; text-decoration: none; font-size: 15px;
+  }
+  .back:hover { background: #232936; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+  .sub { color: #9aa5b4; margin: 0 0 24px; }
+  .card {
+    background: #161920; border: 1px solid #272d38; border-radius: 16px;
+    padding: 20px 22px; margin: 0 0 16px;
+  }
+  h2 { font-size: 19px; margin: 0 0 12px; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 8px 0; }
+  code, kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px;
+    background: #10131a; border: 1px solid #2a3140; border-radius: 6px; padding: 1px 7px; color: #fff;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #232833; vertical-align: top; }
+  th { color: #9aa5b4; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  td:first-child { font-weight: 700; white-space: nowrap; padding-right: 18px; }
+  .note { border-left: 3px solid #ff5b1f; padding: 12px 16px; background: #1c1410; border-radius: 10px; margin: 14px 0 0; color: #e6d6cc;}
+  .muted { color: #9aa5b4; }
+  .big-btn {
+    display: block; text-align: center; margin: 26px auto 0; max-width: 360px;
+    padding: 15px 22px; border-radius: 12px; background: linear-gradient(180deg,#ff8b52,#ff5b1f); color: #1a0d05;
+    font-weight: 700; font-size: 18px; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="/">&larr; Back to the control panel</a>
+
+  <h1>How to use your Lingbao K98 panel</h1>
+  <p class="sub">This page talks straight to the keyboard sitting on your desk. Nothing is installed, and nothing is sent anywhere else.</p>
+
+  <div class="card">
+    <h2>1. Get it connected</h2>
+    <ol>
+      <li><b>Plug the keyboard into this computer with the USB&#8209;C cable</b> that came in the box. It will not work over Bluetooth.</li>
+      <li>Open <b>https://lingbao.burtlabs.org</b> in <b>Chrome or Edge</b> on the computer the keyboard is plugged into (Safari and Firefox cannot talk to USB devices).</li>
+      <li>Click the orange <b>Connect Device</b> button at the very bottom of the page.</li>
+      <li>Chrome opens a small box that says it <i>“wants to connect to a HID device”</i>. Click the line that reads <b>Gaming Keyboard</b>, then click <b>Connect</b>.</li>
+      <li>You should now see your keyboard picture and a list of tabs down the left. That's it.</li>
+    </ol>
+    <p class="muted" style="margin:12px 0 0">After the first time, the panel finds the keyboard by itself when you open it. Settings live inside the keyboard, not on this computer, so they follow it to other machines.</p>
+  </div>
+
+  <div class="card">
+    <h2>First time on a Mac: “nothing happens” when you press Connect</h2>
+    <p style="margin:0 0 8px">macOS will not let a browser open a USB keyboard until you allow it. If Chrome shows the keyboard in its little box and then the page just sits there:</p>
+    <ol>
+      <li>Open <b>System Settings → Privacy &amp; Security → Input Monitoring</b>.</li>
+      <li>Switch <b>Google Chrome</b> on (type your Mac password when asked).</li>
+      <li>Quit Chrome with <code>⌘Q</code>, open it again, and try Connect Device once more.</li>
+    </ol>
+    <p class="muted" style="margin:10px 0 0">You only ever do this once. It is also why the panel shows a warning box explaining this if the permission is missing.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. What the tabs do</h2>
+    <table>
+      <tr><th>Tab</th><th>What it does</th></tr>
+      <tr><td>Lighting</td><td>Pick the light effect, its colour, brightness and speed — for the keys, and for the light bars on the sides. “Music rhythm” is Windows-only.</td></tr>
+      <tr><td>Remap Keys</td><td>Make any key act like a different key, or turn it into a media/system/macro key. Handy for swapping Win&#8209;key and Alt to match a Mac.</td></tr>
+      <tr><td>Macros</td><td>Record a short sequence of key presses and play it back from one key.</td></tr>
+      <tr><td>Performance</td><td>Sleep timer for the lights, and key-response options. Safe to leave alone.</td></tr>
+      <tr><td>Firmware</td><td>Shows the firmware version, manual, factory reset. Don't change anything here unless something is wrong.</td></tr>
+      <tr><td>Trigger Keys</td><td>Only for magnetic-switch boards. If it shows up on the K98, ignore it.</td></tr>
+    </table>
+    <div class="note">Most changes apply the moment you click them. If a screen shows a <b>Save</b> or <b>Apply</b> button, press it.</div>
+  </div>
+
+  <div class="card">
+    <h2>3. Lights without any software</h2>
+    <p style="margin:0 0 10px">These work anywhere, straight from the keyboard:</p>
+    <table>
+      <tr><th>Press</th><th>Result</th></tr>
+      <tr><td><kbd>Fn</kbd> + <kbd>\</kbd></td><td>Next light effect</td></tr>
+      <tr><td><kbd>Fn</kbd> + <kbd>Tab</kbd></td><td>Next colour</td></tr>
+      <tr><td><kbd>Fn</kbd> + <kbd>&uarr;</kbd> / <kbd>&darr;</kbd></td><td>Brighter / dimmer</td></tr>
+      <tr><td><kbd>Fn</kbd> + <kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td><td>Slower / faster</td></tr>
+      <tr><td><kbd>Fn</kbd> + right <kbd>Shift</kbd></td><td>Side light bars: next effect</td></tr>
+      <tr><td><kbd>Fn</kbd> + right <kbd>Ctrl</kbd></td><td>Side light bars: brightness</td></tr>
+      <tr><td><kbd>Fn</kbd> + <kbd>/</kbd></td><td>Side light bars: next colour</td></tr>
+      <tr><td><kbd>Fn</kbd> + <kbd>.</kbd></td><td>Side light bars: faster / slower</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Two things to know</h2>
+    <ul>
+      <li><b>“Music rhythm” lighting will not work on a Mac.</b> It needs a helper program that only exists for Windows. Everything else works.</li>
+      <li><b>Stuck or confused?</b> Unplug the keyboard and plug it back in. If the lights go strange, <b>Firmware → Restore Factory Settings</b> puts it back to how it left the factory.</li>
+    </ul>
+  </div>
+
+  <a class="big-btn" href="/">OK &mdash; take me to the control panel</a>
+</div>
+</body>
+</html>

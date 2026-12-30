@@ -1,0 +1,672 @@
+/* Lingbao K98 control panel — readability & polish theme.
+   Loaded after the vendor bundle; only overrides visual styling. */
+
+:root {
+  --lb-bg:        #0f1115;
+  --lb-surface:   #161920;
+  --lb-surface-2: #1c212b;
+  --lb-inset:     #10131a;
+  --lb-line:      #272d38;
+  --lb-line-2:    #343c4a;
+  --lb-text:      #eef1f6;
+  --lb-muted:     #9aa5b4;
+  --lb-accent:    #ff5b1f;
+  --lb-accent-2:  #ff8b52;
+  --lb-good:      #23b45c;
+  --lb-bad:       #e5484d;
+}
+
+/* Bigger base scale: the app is a 1920x1080 canvas scaled to fit the window
+   (16px base). 18.6 makes every rem in the design 16% larger without touching
+   layout structure. The app writes an inline font-size on <html>, so !important. */
+html {
+  font-size: calc(min(100vw / 1920, 100vh / 1080) * 17.8) !important;
+}
+
+html, body, button, input, textarea, select {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+               "Segoe UI", Inter, Arial, sans-serif !important;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: var(--lb-text);
+}
+
+/* ---------------------------------------------------------------- panels -- */
+
+/* The vendor draws chunky "plastic" panels: 4px pure-black borders, heavy
+   inset shadows. Flatten them into quiet cards. */
+.light-box {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 1rem !important;
+  height: 23.6rem !important;
+}
+
+.light-box .light-item {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 18px !important;
+  padding: .55rem !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .28) !important;
+}
+
+.light-box .light-item .item-bg {
+  background: transparent !important;
+  border-radius: 14px !important;
+  padding: .55rem .55rem .25rem !important;
+  height: 100% !important;
+}
+
+.light-box .light-item .item-bg > div {
+  height: 100% !important;
+}
+
+.light-box .light-item .light-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  line-height: 1.9rem !important;
+  text-transform: none !important;
+  color: var(--lb-text) !important;
+}
+
+/* ----------------------------------------------------------- mode buttons -- */
+
+.light-box .light-item .item-bg .light-mode {
+  gap: .5rem !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+.light-box .light-item .item-bg .light-mode .mode-item {
+  height: 2.9rem !important;
+  padding: 0 .35rem !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 10px !important;
+  background: var(--lb-surface-2) !important;
+  color: #d6dde8 !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  white-space: normal !important;
+  line-height: 1.1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background .15s ease, border-color .15s ease, transform .1s ease !important;
+}
+
+.light-box .light-item .item-bg .light-mode .mode-item:hover {
+  background: #242b37 !important;
+  border-color: var(--lb-line-2) !important;
+}
+
+.light-box .light-item .item-bg .light-mode .sel-light,
+.light-box .light-item .item-bg .light-mode .sel {
+  background: linear-gradient(180deg, var(--lb-accent-2), var(--lb-accent)) !important;
+  border-color: transparent !important;
+  color: #1a0d05 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(255, 91, 31, .28) !important;
+}
+
+/* ---------------------------------------------------------------- sliders -- */
+
+/* Vendor slider: a runway of repeating orange chevrons. Replace with a clean
+   rounded track, an orange fill and a slim white handle. */
+.m-slider .el-slider__runway {
+  background: var(--lb-inset) !important;
+  background-image: none !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+
+.m-slider .el-slider__bar {
+  background: linear-gradient(90deg, var(--lb-accent-2), var(--lb-accent)) !important;
+  background-image: linear-gradient(90deg, var(--lb-accent-2), var(--lb-accent)) !important;
+  border-radius: 999px !important;
+  opacity: 1 !important;
+}
+
+.m-slider .el-slider__button {
+  width: .42rem !important;
+  height: 1.45rem !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .55) !important;
+}
+
+.m-slider .el-slider__button:hover,
+.m-slider .el-slider__button.hover,
+.m-slider .el-slider__button.dragging {
+  transform: none !important;
+  background: #fff !important;
+}
+
+.light-box .light-item .item-bg .light-proper {
+  gap: .85rem !important;
+}
+
+.light-box .light-item .item-bg .light-proper .slider-box {
+  font-size: 1rem !important;
+  color: #c9d2de !important;
+  gap: .35rem !important;
+}
+
+.light-box .light-item .item-bg .light-proper .slider-box .slider-item {
+  gap: .6rem !important;
+}
+
+.light-box .light-item .item-bg .light-proper .slider-box .slider-item .slider-num,
+.light-box .light-item .item-bg .mode .mode-box .slider-num {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 10px !important;
+  width: 3.4rem !important;
+  height: 2.4rem !important;
+  font-size: .95rem !important;
+  font-weight: 600 !important;
+  color: var(--lb-text) !important;
+}
+
+/* on/off row ("Colorful lighting") */
+.light-box .light-item .item-bg .light-proper .switch-box {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 12px !important;
+  height: 2.9rem !important;
+  gap: .25rem !important;
+  padding: .2rem !important;
+}
+
+.light-box .light-item .item-bg .light-proper .switch-box .switch-title {
+  background: transparent !important;
+  color: #c9d2de !important;
+  font-size: .92rem !important;
+  padding-left: .8rem !important;
+}
+
+.light-box .light-item .item-bg .light-proper .switch-box .switch-btn {
+  border-radius: 9px !important;
+  font-size: .9rem !important;
+  font-weight: 600 !important;
+  padding: 0 1.05rem !important;
+  color: var(--lb-muted) !important;
+}
+
+.light-box .light-item .item-bg .light-proper .switch-box .switch-btn.enable {
+  background: var(--lb-good) !important;
+  color: #04130a !important;
+}
+
+.light-box .light-item .item-bg .light-proper .switch-box .switch-btn.disable {
+  background: var(--lb-bad) !important;
+  color: #fff !important;
+}
+
+.light-box .light-item .item-bg .light-proper .switch-box .switch-btn.enable:hover,
+.light-box .light-item .item-bg .light-proper .switch-box .switch-btn.disable:hover {
+  filter: brightness(1.08) !important;
+}
+
+/* ---------------------------------------------------------- colour picker -- */
+
+.color-effects .hexSel .selItem {
+  font-size: .9rem !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: .45rem .85rem !important;
+}
+
+.color-effects .hexSel .is-sel {
+  background: var(--lb-accent) !important;
+  border-color: transparent !important;
+}
+
+.color-effects .hex-item,
+.color-effects .rgb-box .rgb-item {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 10px !important;
+  height: 2.4rem !important;
+}
+
+/* ---------------------------------------------------------------- sidebar -- */
+
+.aside {
+  gap: .7rem !important;
+}
+
+.aside .back,
+.aside .change,
+.aside .profile-list {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  box-shadow: none !important;
+}
+
+.aside .back .name {
+  font-size: 1.25rem !important;
+  letter-spacing: .01em !important;
+}
+
+.aside .back .back-btn {
+  border: 0 !important;
+  background: var(--lb-inset) !important;
+}
+
+.aside .change .change-bg {
+  background: var(--lb-inset) !important;
+}
+
+.aside .change .change-bg .change-btn {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border-radius: 999px !important;
+  color: #c3ccd9 !important;
+}
+
+.aside .change .change-bg .isSel {
+  background: linear-gradient(180deg, var(--lb-accent-2), var(--lb-accent)) !important;
+  color: #1a0d05 !important;
+  font-weight: 700 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.aside .profile-list {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  gap: .55rem !important;
+}
+
+.aside .profile-list .profile-item {
+  background: transparent !important;
+  border-radius: 999px !important;
+}
+
+.aside .profile-list .profile-item .profile-content {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 999px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+.aside .profile-list .profile-item .is-active {
+  background: linear-gradient(180deg, var(--lb-accent-2), var(--lb-accent)) !important;
+  border-color: transparent !important;
+}
+
+.aside .profile-add .add-btn,
+.aside .profile-add .add-btn .sel-btn-bg {
+  background: var(--lb-surface) !important;
+  border-color: var(--lb-line) !important;
+  box-shadow: none !important;
+}
+
+/* ------------------------------------------------------------- top toolbar -- */
+
+.set-btn {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  box-shadow: none !important;
+}
+
+.set-btn .btn-border {
+  border: 0 !important;
+  background: var(--lb-inset) !important;
+}
+
+/* the floating help link we inject, restyled to match */
+#lp-help-link {
+  position: fixed !important;
+  left: 1.55rem !important;
+  bottom: 1.35rem !important;
+  top: auto !important;
+  right: auto !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+  padding: 9px 16px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 91, 31, .14) !important;
+  color: #ffb997 !important;
+  border: 1px solid rgba(255, 91, 31, .45) !important;
+  box-shadow: none !important;
+  transition: background .15s ease !important;
+}
+#lp-help-link:hover {
+  background: rgba(255, 91, 31, .26) !important;
+  color: #ffd9c6 !important;
+}
+
+
+/* reclaim a little vertical space: the page frame padding is generous */
+.keyboard[data-v-5b38013a] {
+  padding: .9rem 1.1rem !important;
+}
+
+
+/* ---------------------------------------------------- segmented tabs (shared) -- */
+/* "Keyboard backlight / Music rhythm" and the key-type tab strip on Remap Keys */
+.light-type-box,
+.key-type-box {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 999px !important;
+  height: 3.25rem !important;
+  padding: 0 !important;
+}
+
+.light-type-box .light-type,
+.key-type-box .key-type {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  width: 10.75rem !important;
+}
+
+.light-type-box .now-type,
+.key-type-box .now-type {
+  background: linear-gradient(180deg, var(--lb-accent-2), var(--lb-accent)) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  width: 11rem !important;
+  height: 100% !important;
+  box-shadow: 0 6px 16px rgba(255, 91, 31, .25) !important;
+}
+
+/* ------------------------------------------------------------- remap keys -- */
+
+.keySet-box {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: .9rem !important;
+}
+
+.keySet-box .key-box {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 18px !important;
+  padding: .5rem !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .28) !important;
+}
+
+.keySet-box .key-box .key-box-content {
+  background: transparent !important;
+  border-radius: 14px !important;
+  padding: .5rem !important;
+}
+
+.keySet-box .key-box .key-box-content .key-item {
+  background: var(--lb-surface-2) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 8px !important;
+  font-size: .82rem !important;
+  font-weight: 500 !important;
+  color: #d6dde8 !important;
+}
+
+.keySet-box .key-box .key-box-content .key-item:hover,
+.keySet-box .key-box .key-box-content .sKey-item:hover {
+  background: #242b37 !important;
+  border-color: var(--lb-line-2) !important;
+}
+
+.keySet-box .key-box .key-box-content .sKey-item {
+  background: var(--lb-surface-2) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 9px !important;
+  font-size: .78rem !important;
+}
+
+.keySet-box .key-box .key-box-content .key-box-wrapper .re-btn {
+  background: var(--lb-surface-2) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 10px !important;
+  font-size: .95rem !important;
+  height: 2.6rem !important;
+}
+
+/* the remap page's key matrix is tall — give it a slightly smaller canvas so
+   the whole grid stays on screen */
+html:has(.keySet-box) {
+  font-size: calc(min(100vw / 1920, 100vh / 1080) * 16.4) !important;
+}
+
+/* ---------------------------------------------------------------- firmware -- */
+
+.version-box {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: auto !important;
+  margin-top: 2.25rem !important;
+}
+
+.version-box .version-item {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 18px !important;
+  padding: .55rem !important;
+  height: auto !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .28) !important;
+}
+
+.version-box .version-item .item-bg {
+  background: transparent !important;
+  border-radius: 14px !important;
+  padding: .5rem !important;
+  gap: .6rem !important;
+  margin-top: 0 !important;
+  height: auto !important;
+}
+
+.version-box .version-item .item-bg .switch-box {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 12px !important;
+  height: auto !important;
+  min-height: 3.4rem !important;
+  padding: .28rem !important;
+  gap: .3rem !important;
+  align-items: stretch !important;
+}
+
+.version-box .version-item .item-bg .switch-box .switch-title {
+  background: transparent !important;
+  border-radius: 9px !important;
+  padding: .5rem .9rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--lb-text) !important;
+  line-height: 1.3 !important;
+  gap: .2rem .7rem !important;
+  height: auto !important;
+  min-height: 2.8rem !important;
+  flex-wrap: wrap !important;
+  align-content: center !important;
+  align-items: center !important;
+}
+
+.version-box .version-item .item-bg .switch-box .switch-title .text {
+  color: var(--lb-muted) !important;
+  font-size: .82rem !important;
+  font-weight: 400 !important;
+}
+
+.version-box .version-item .item-bg .switch-box .switch-btn {
+  background: var(--lb-surface-2) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 9px !important;
+  width: 8.5rem !important;
+  height: auto !important;
+  min-height: 2.8rem !important;
+  font-size: .95rem !important;
+  font-weight: 600 !important;
+  color: var(--lb-text) !important;
+  white-space: nowrap !important;
+  padding: 0 .8rem !important;
+}
+
+.version-box .version-item .item-bg .switch-box .switch-btn:hover {
+  background: #242b37 !important;
+  border-color: var(--lb-line-2) !important;
+}
+
+/* ------------------------------------------------------------- performance -- */
+
+.perf .switch-box {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 12px !important;
+  height: 3.4rem !important;
+  padding: .2rem !important;
+  gap: .25rem !important;
+}
+
+.perf .switch-box .switch-btn {
+  border-radius: 9px !important;
+  font-size: .95rem !important;
+  padding: 0 1.25rem !important;
+  color: var(--lb-muted) !important;
+}
+
+.perf .switch-box .switch-btn.enable {
+  background: var(--lb-good) !important;
+  color: #04130a !important;
+}
+
+.perf .switch-box .switch-btn.disable {
+  background: var(--lb-bad) !important;
+  color: #fff !important;
+}
+
+.perf .slider-item .slider-num {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 10px !important;
+  width: 3.6rem !important;
+  height: 2.4rem !important;
+  font-size: 1rem !important;
+}
+
+.perf .content .item {
+  background: var(--lb-surface-2) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 10px !important;
+}
+
+/* ------------------------------------------------------------ macro editor -- */
+
+.macro-list,
+.macro-data {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+}
+
+
+/* ------------------------------------------- performance ("perf-box" shell) -- */
+
+.perf-box {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  height: 13.2rem !important;
+  margin-top: 2.25rem !important;
+}
+
+.perf-box .perf-item {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 18px !important;
+  padding: .55rem !important;
+  height: 100% !important;
+  width: 56.25rem !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .28) !important;
+}
+
+.perf-box .perf-item .item-bg {
+  background: transparent !important;
+  border-radius: 14px !important;
+  padding: .5rem !important;
+  gap: .6rem !important;
+  margin-top: 0 !important;
+  height: 100% !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 12px !important;
+  height: auto !important;
+  min-height: 3.4rem !important;
+  padding: .28rem !important;
+  gap: .3rem !important;
+  align-items: stretch !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box .switch-title {
+  background: transparent !important;
+  border-radius: 9px !important;
+  padding: .6rem .9rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--lb-text) !important;
+  line-height: 1.3 !important;
+  gap: .6rem !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box .switch-title .text {
+  color: var(--lb-muted) !important;
+  font-size: .82rem !important;
+  font-weight: 400 !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box .switch-btn {
+  border-radius: 9px !important;
+  font-size: .95rem !important;
+  padding: 0 1.25rem !important;
+  color: var(--lb-muted) !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box .switch-btn.enable {
+  background: var(--lb-good) !important;
+  color: #04130a !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box .switch-btn.disable {
+  background: var(--lb-bad) !important;
+  color: #fff !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box .slider-item {
+  font-size: 1rem !important;
+}
+
+.perf-box .perf-item .item-bg .switch-box .slider-item .slider-num {
+  background: var(--lb-inset) !important;
+  border: 1px solid var(--lb-line) !important;
+  border-radius: 10px !important;
+  width: 3.6rem !important;
+  height: 2.4rem !important;
+  font-size: 1rem !important;
+}
+
+/* ------------------------------------------------------------- home screen -- */
+
+.home-page .check-content,
+.home-page .keyboard-list {
+  max-width: 100%;
+}
