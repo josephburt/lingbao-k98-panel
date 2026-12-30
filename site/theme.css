@@ -670,3 +670,38 @@ html:has(.keySet-box) {
 .home-page .keyboard-list {
   max-width: 100%;
 }
+
+
+/* ---------------------------------------- vendor logo → plain Latin wordmark -- */
+/* The vendor's top-left badge is a vector 凌豹 (Mandarin) wordmark. The glyph is
+   stripped from the bundle at build time; this paints a neutral wordmark there
+   instead, and restyles the pill to match the rest of the theme. */
+.logo-btn {
+  background: var(--lb-surface) !important;
+  border: 1px solid var(--lb-line) !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  width: auto !important;
+  min-width: 8.5rem !important;
+  height: 3.4rem !important;
+  padding: 0 1.3rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.logo-btn .svg-icon,
+.logo-btn svg {
+  display: none !important;
+}
+
+.logo-btn::after {
+  content: "LINGBAO K98";
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  line-height: 1;
+  white-space: nowrap;
+}

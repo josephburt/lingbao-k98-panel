@@ -54,7 +54,9 @@ by GitHub Actions on every push to `main` (GitHub Pages, custom domain
    migrates profile labels already saved in `localStorage`. What is left in CJK
    is never displayed: the Chinese-numeral map, phrase-parser regexes and the
    Japanese `変換`/`無変換` key legends.
-4. Fixes the dangling version label on the Firmware page: it rendered
+4. Strips the vendor's **凌豹 wordmark** (an SVG path in the bundle) and paints a
+   plain `LINGBAO K98` wordmark in its place via `theme.css`, and fixes the
+   dangling version label on the Firmware page: it rendered
    `Keyboard Firmware Version V` with nothing after the V when the board reports
    no version; it now reads `— (not reported)` / `— (unavailable)`.
 5. Wraps the app with `site/theme.css` (17.8/16 base scale, SF system font,

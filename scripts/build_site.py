@@ -293,6 +293,22 @@ def polish_firmware_page() -> None:
         sys.exit("FATAL: firmware version anchors not found in any version-*.js chunk")
 
 
+LOGO_RE = re.compile(r'<symbol[^>]*id="icon-logoLb"[^>]*>.*?</symbol>', re.S)
+
+
+def strip_vendor_logo() -> None:
+    """The vendor wordmark is an SVG path of the 凌豹 (Mandarin) characters.
+    Blank the symbol so no Chinese glyph art ships, and let theme.css paint a
+    plain Latin wordmark in its place."""
+    entry = sorted(ASSETS.glob("index-*.js"))[0]
+    t = entry.read_text(encoding="utf-8")
+    new, n = LOGO_RE.subn('<symbol viewBox="0 0 86.22 40.025" id="icon-logoLb"></symbol>', t)
+    if n != 1:
+        sys.exit(f"FATAL: expected 1 icon-logoLb symbol in {entry.name}, found {n}")
+    entry.write_text(new, encoding="utf-8")
+    print(f"  stripped the vendor logo glyph from {entry.name}")
+
+
 def decorate_index(index_html: str) -> None:
     html = index_html.replace(
         "<title>lingbao-hub</title>",
@@ -328,6 +344,7 @@ def main() -> None:
     patch_bundles()
     localise_strings()
     polish_firmware_page()
+    strip_vendor_logo()
     decorate_index(index_html)
     n = len(list(ASSETS.iterdir()))
     print(f"done: {n} files in site/assets")
